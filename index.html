@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heart Animation</title>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: black;
+    }
+    canvas {
+        display: block;
+    }
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+ctx.fillStyle = "black";
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+ctx.fillStyle = "#ffb6c1";
+ctx.font = "bold 12px Arial";
+ctx.textAlign = "center";
+
+let scale = 11;
+let i = 0;
+
+function draw() {
+    if (scale > 16) return;
+
+    let angle = i * (Math.PI * 2) / 120;
+
+    let x = 16 * Math.pow(Math.sin(angle), 3) * scale;
+    let y = (13 * Math.cos(angle)
+            - 5 * Math.cos(2 * angle)
+            - 2 * Math.cos(3 * angle)
+            - Math.cos(4 * angle)) * scale;
+
+    ctx.fillText(
+        "I love you Bharvi",
+        canvas.width / 2 + x,
+        canvas.height / 2 - y
+    );
+
+    i++;
+
+    if (i >= 120) {
+        i = 0;
+        scale++;
+    }
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>#E400B5
